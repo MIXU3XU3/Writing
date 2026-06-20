@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "katex/dist/katex.min.css";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ── Editor canvas: override Tailwind Preflight list resets ────────────── */
+/* Preflight sets ol,ul { list-style: none }.
+   These rules restore visible bullets/numbers inside the editor. */
+.editor-canvas ol,
+.prose ol {
+  list-style-type: decimal;
+  padding-inline-start: 2em;
+  margin-block: 0.5em;
+}
+
+.editor-canvas ul,
+.prose ul {
+  list-style-type: disc;
+  padding-inline-start: 2em;
+  margin-block: 0.5em;
+}
+
+/* Custom list-style-type set by OrderedListStyled (via inline style) takes
+   priority over the class rules above — inline specificity always wins. */
+
+/* ── Text alignment: ensure paragraph/heading inline styles render ─────── */
+.editor-canvas p,
+.editor-canvas h1,
+.editor-canvas h2,
+.editor-canvas h3,
+.editor-canvas h4,
+.editor-canvas h5,
+.editor-canvas h6 {
+  text-align: inherit;
+}
+
+/* ── Table styles ──────────────────────────────────────────────────────── */
+.editor-canvas table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  margin: 1em 0;
+  overflow: hidden;
+}
+
+.editor-canvas table td,
+.editor-canvas table th {
+  min-width: 1.5em;
+  border: 1.5px solid #d1d5db;
+  padding: 6px 10px;
+  vertical-align: top;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.editor-canvas table th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Selected cell highlight (Tiptap adds .selectedCell class) */
+.editor-canvas table .selectedCell {
+  background-color: #dbeafe !important;
+  border-color: #3b82f6 !important;
+}
+
+/* Column resize handle shown by Tiptap */
+.editor-canvas table .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: #3b82f6;
+  cursor: col-resize;
+  pointer-events: all;
+}
+
+/* ProseMirror table wrapper prevents overflow */
+.editor-canvas .tableWrapper {
+  overflow-x: auto;
+  margin: 1em 0;
+}

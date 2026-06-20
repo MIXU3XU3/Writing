@@ -1,0 +1,35 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "next build",
+  "devCommand": "next dev",
+  "installCommand": "npm install",
+  "functions": {
+    "app/api/deep-research/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/upload/route.ts": {
+      "maxDuration": 30
+    },
+    "app/api/chat/route.ts": {
+      "maxDuration": 30
+    },
+    "app/api/ai-transform/route.ts": {
+      "maxDuration": 30
+    },
+    "app/api/ai-tools/route.ts": {
+      "maxDuration": 30
+    },
+    "app/api/plagiarism/route.ts": {
+      "maxDuration": 30
+    },
+    "app/api/search/route.ts": {
+      "maxDuration": 30
+    },
+    "app/api/export/route.ts": {
+      "maxDuration": 30
+    },
+    "app/api/import/route.ts": {
+      "maxDuration": 30
+    }
+  }
+}
